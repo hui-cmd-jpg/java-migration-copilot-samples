@@ -3,6 +3,7 @@ package com.microsoft.migration.assets.worker.service;
 import com.microsoft.migration.assets.worker.repository.ImageMetadataRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 import software.amazon.awssdk.core.sync.RequestBody;
@@ -18,6 +19,7 @@ import java.nio.file.StandardCopyOption;
 
 @Service
 @Profile("!dev")
+@ConditionalOnProperty(name = "storage.provider.use-azure", havingValue = "false", matchIfMissing = true)
 @RequiredArgsConstructor
 public class S3FileProcessingService extends AbstractFileProcessingService {
     private final S3Client s3Client;
